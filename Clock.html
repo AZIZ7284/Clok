@@ -1,6 +1,17 @@
 <meta charset="utf-8">
-<body style="margin:0;background:transparent">
-<div id="t" style="position:fixed;bottom:30px;right:30px;padding:8px 18px;border-radius:12px;background:rgba(6,40,28,.8);border:2px solid #d4a84e;color:#fff;font:bold 48px Arial"></div>
+<style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#bar{position:fixed;left:0;right:0;bottom:0;height:70px;display:flex;flex-direction:row-reverse;background:rgba(6,40,28,.85);border-top:3px solid #d4a84e;font-family:Arial,sans-serif}
+#t{flex:none;padding:0 22px;background:#d4a84e;color:#06281c;font:bold 44px/70px Arial;direction:ltr}
+#n{flex:1;overflow:hidden;position:relative}
+#m{position:absolute;white-space:nowrap;color:#fff;font:bold 36px/70px Arial;direction:rtl;animation:s 30s linear infinite}
+@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+</style>
+<body>
+<div id="bar"><div id="t"></div><div id="n"><div id="m"></div></div></div>
 <script>
-setInterval(function(){t.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Algiers'})},1000)
+var NEWS=["ترجي قالمة × نجم تازوقاغت","الجولة 14 من بطولة ما بين الجهات - مجموعة الشرق","ملعب سويداني بوجمعة - قالمة","تغطية مباشرة من إذاعة قالمة","تابعونا على الأثير وعلى صفحة الإذاعة"];
+m.textContent=NEWS.join("   ◆   ");
+function c(){t.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Algiers'})}
+c();setInterval(c,1000);
 </script>
