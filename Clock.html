@@ -1,25 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
 <style>
-html,body{color-scheme:only light;forced-color-adjust:none;margin:0;background:transparent;overflow:hidden}
-#bar{position:fixed;left:0;right:0;bottom:0;height:70px;display:flex;flex-direction:row-reverse;background:#0b5d3b;border-top:3px solid #d4a84e;font-family:Arial,sans-serif}
-#t{flex:none;padding:0 22px;background:#d4a84e;color:#06281c;font:bold 44px/70px Arial;direction:ltr}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:'Tajawal',Arial,sans-serif;background:#04211a}
+#bg{position:fixed;inset:0;background:radial-gradient(circle at 70% 35%,#0f5a43 0%,#06281c 55%,#03150f 100%)}
+.ring{position:fixed;border:3px solid rgba(212,168,78,.35);border-radius:50%;left:22vw;top:42vh;transform:translate(-50%,-50%);animation:ring 6s linear infinite}
+.ring:nth-child(3){animation-delay:2s}.ring:nth-child(4){animation-delay:4s}
+@keyframes ring{from{width:5vh;height:5vh;opacity:1}to{width:90vh;height:90vh;opacity:0}}
+#mic{position:fixed;left:22vw;top:42vh;transform:translate(-50%,-50%);width:26vh;height:26vh;border-radius:50%;background:#d4a84e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(212,168,78,.5)}
+#mic div{color:#06281c;font:900 7vh/1 'Tajawal';text-align:center}
+#mic small{display:block;font:700 3.2vh/1.2 Arial;direction:ltr;margin-top:1vh}
+#main{position:fixed;right:7vw;top:16vh;width:56vw;text-align:right;direction:rtl}
+#live{display:inline-flex;align-items:center;gap:1.2vh;background:#c62828;color:#fff;font:900 3.6vh/1 'Tajawal';padding:1.2vh 2.2vh;border-radius:1vh}
+#live i{width:1.6vh;height:1.6vh;border-radius:50%;background:#fff;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+#st{color:#fff;font:900 11vh/1.15 'Tajawal';margin-top:3vh}
+#prog{color:#d4a84e;font:900 6.5vh/1.25 'Tajawal';margin-top:2vh;min-height:8vh}
+#pres{color:#fff;font:700 4vh/1.3 'Tajawal';margin-top:1.5vh;opacity:.9}
+#eq{display:flex;gap:.9vh;align-items:flex-end;height:9vh;margin-top:4vh;justify-content:flex-start;direction:ltr;float:right}
+#eq span{width:1.4vh;background:#d4a84e;border-radius:.7vh;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:15%}50%{height:100%}}
+#bar{position:fixed;left:0;right:0;bottom:0;height:9vh;display:flex;flex-direction:row-reverse;background:rgba(3,21,15,.95);border-top:.5vh solid #d4a84e}
+#lab{flex:none;padding:0 3vh 0 4vh;background:#d4a84e;color:#06281c;font:900 4.8vh/9vh 'Tajawal';clip-path:polygon(3vh 0,100% 0,100% 100%,0 100%)}
+#t{flex:none;padding:0 2.5vh;color:#d4a84e;font:bold 4.6vh/9vh Arial;direction:ltr;border-right:.4vh solid #d4a84e}
 #n{flex:1;overflow:hidden;position:relative}
-#m{position:absolute;white-space:nowrap;color:#fff;font:bold 36px/70px Arial;direction:rtl;animation:s 30s linear infinite}
-@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+#trk{position:absolute;top:0;left:0;display:flex;direction:ltr;white-space:nowrap;animation:s 40s linear infinite}
+#trk span{color:#fff;font:800 4.2vh/9vh 'Tajawal';direction:rtl;padding:0 1.2vh}
+#trk b{color:#d4a84e;font-size:2.6vh;line-height:9vh;padding:0 3vh}
+@keyframes s{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 </style>
+</head>
 <body>
-<div id="bar"><div id="t"></div><div id="n"><div id="m"></div></div></div>
+<div id="bg"></div>
+<div class="ring"></div><div class="ring"></div><div class="ring"></div>
+<div id="mic"><div>قالمة<small>FM 97.6<br>106.5</small></div></div>
+<div id="main">
+ <div id="live"><i></i>مباشر</div>
+ <div id="st">إذاعة قالمة</div>
+ <div id="prog"></div>
+ <div id="pres"></div>
+ <div id="eq"></div>
+</div>
+<div id="bar"><div id="lab">إذاعة قالمة</div><div id="n"><div id="trk"></div></div><div id="t"></div></div>
 <script>
-var NEWS=[
-"صدر مرسوم تنفيذي جديد يحدد الخصائص التقنية للمكملات الغذائية الموجهة للاستهلاك البشري، ويؤطر أنشطة إنتاجها واستيرادها وتسويقها، في ظل تنامي الإقبال عليها وتعدد المنتجات المعروضة في الأسواق. وفي هذا السياق، أوضحت المفتشة الرئيسية بمديرية التجارة لقالمة أن المرسوم رقم 26-381، المؤرخ في 22 نوفمبر 2026، صدر في العدد 85 من الجريدة الرسمية بتاريخ السادس من ديسمبر الجاري.",
-"انطلقت اليوم من مقر الوكالة المحلية للصندوق الوطني للتقاعد بقالمة فعاليات الطبعة الخامسة لأسبوع المساعدة الاجتماعية في البيت، بحضور المدير العام للصندوق، تحت شعار «المساعدة الاجتماعية في البيت: رعاية تصل إليكم لنصون كرامتكم». وتأتي هذه المبادرة في إطار تنفيذ مخطط عمل الصندوق لسنة 2026، بهدف تعزيز خدمات الرعاية والمرافقة الاجتماعية لفائدة المتقاعدين في منازلهم، ومنح البعد التضامني لخدمات الصندوق مكانة أكبر. وتستهدف العملية المتقاعدين وذوي حقوقهم، لا سيما من لا تسمح لهم حالتهم الصحية بالتنقل إلى هياكل الصندوق، إذ يتنقل أعوانه إليهم لتقديم مرافقة طبية وإدارية، تقرّب المرفق العمومي من المواطن وتعفيه من عناء التنقل.",
-"أكد مدير مركز التوجيه المدرسي والمهني بقالمة عمار شفشوفي، أن نتائج امتحانات الفصل الأول تمثل محطة لتقييم المكتسبات المعرفية وتشخيص صعوبات التعلم، وليست حكما على قدرات التلميذ أو نهاية لمساره الدراسي، باعتبار أن هذا الفصل، رغم كثافة مضامينه، لا يمثل السنة الدراسية بأكملها. ودعا الأولياء إلى التعامل بهدوء مع النتائج، وتجنب العقاب والتهديد والمقارنة بالآخرين، مع التركيز على تثمين الجهد المبذول بدل المبالغة في مدح التفوق والقدرات الفردية.",
-"تغطية مباشرة من إذاعة قالمة",
-"تابعونا على الأثير وعلى صفحة الإذاعة"
-];
-m.textContent=NEWS.join("   ◆   ");
-m.style.animationDuration=Math.round((m.offsetWidth+innerWidth)/110)+"s";
+var q=new URLSearchParams(location.search);
+var PROG=q.get('t')||'معكم يستمر التميز';
+var PRES=q.get('p')?'تقديم: '+q.get('p'):'';
+var NEWS=["إذاعة قالمة","معكم يستمر التميز","على الأثير FM 97.6 · 106.5"];
+document.getElementById('prog').textContent=PROG;
+document.getElementById('pres').textContent=PRES;
+var eq=document.getElementById('eq');for(var i=0;i<14;i++){var s=document.createElement('span');s.style.animationDelay=(Math.random()*-1).toFixed(2)+'s';s.style.animationDuration=(0.6+Math.random()*0.8).toFixed(2)+'s';eq.appendChild(s);}
+var one="";for(var r=0;r<3;r++)NEWS.forEach(function(x){one+="<span>"+x+"</span><b>◆</b>"});
+document.getElementById("trk").innerHTML=one+one;
+var t=document.getElementById("t");
 function c(){t.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Algiers'})}
 c();setInterval(c,1000);
 </script>
+</body>
+</html>
