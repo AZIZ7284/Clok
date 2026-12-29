@@ -49,15 +49,11 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:'Tajawal',
 var q=new URLSearchParams(location.search);
 var PROG=q.get('t')||'معكم يستمر التميز';
 var PRES=q.get('p')?'تقديم: '+q.get('p'):'';
-var NEWS=["إذاعة قالمة","معكم يستمر التميز","على الأثير FM 97.6 · 106.5"];
+var NEWS=["إذاعة قالمة","إنتظرونا بعد قليل موجاتنا","هناك الجديد FM 97.6 · 106.5"];
 document.getElementById('prog').textContent=PROG;
 document.getElementById('pres').textContent=PRES;
 var eq=document.getElementById('eq');for(var i=0;i<14;i++){var s=document.createElement('span');s.style.animationDelay=(Math.random()*-1).toFixed(2)+'s';s.style.animationDuration=(0.6+Math.random()*0.8).toFixed(2)+'s';eq.appendChild(s);}
 var one="";for(var r=0;r<3;r++)NEWS.forEach(function(x){one+="<span>"+x+"</span><b>◆</b>"});
 document.getElementById("trk").innerHTML=one+one;
 var t=document.getElementById("t");
-function c(){t.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Algiers'})}
-c();setInterval(c,1000);
-</script>
-</body>
-</html>
+function c(){t.textContent=new 
