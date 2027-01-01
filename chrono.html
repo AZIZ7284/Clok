@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>كرونو</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#c{position:absolute;left:420px;top:154px;width:180px;height:54px;box-sizing:border-box;
+background:rgba(11,27,77,.92);border:3px solid #d4a843;border-radius:14px;
+color:#fff;font:700 38px/48px Arial,Roboto,sans-serif;text-align:center;letter-spacing:1px}
+#c.x{color:#d4a843}
+</style></head>
+<body><div id="stage"><div id="c">00:00</div></div>
+<script>
+var p=new URLSearchParams(location.search);
+var h=p.get('h')==='2'?2:1, end=h===2?90:45;
+var from=p.has('from')?parseFloat(p.get('from')):(h===2?45:0);
+var t0=Date.now()-from*60000, el=document.getElementById('c');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+function pad(n){return(n<10?'0':'')+n}
+function tick(){
+  var s=Math.floor((Date.now()-t0)/1000), m=Math.floor(s/60);
+  if(m>=end){el.textContent=end+'+'+(m-end+1);el.className='x';}
+  else{el.textContent=pad(m)+':'+pad(s%60);el.className='';}
+}
+setInterval(tick,250);tick();
+</script></body></html>
