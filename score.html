@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>لوحة النتيجة - إذاعة قالمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Cairo',Arial,sans-serif}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+/* ---------- لوحة النتيجة ---------- */
+#board{position:absolute;top:44px;left:52px;direction:rtl;transition:opacity .5s,transform .5s}
+#board.off{opacity:0;transform:translateY(-30px)}
+.bar{display:flex;align-items:stretch;height:78px;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.45);border:2px solid #d9b85a}
+.team{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#123276,#0b2258);color:#fff;font-weight:800;font-size:30px;padding:0 20px;white-space:nowrap}
+.badge{width:54px;height:54px;border-radius:50%;background:#fff;border:3px solid #d9b85a;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#0b2258;font-weight:900;font-size:19px}
+.badge img{width:100%;height:100%;object-fit:contain}
+.score{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#f4d98a,#c9a043);color:#0a1f52;font-family:'Lalezar','Cairo';font-size:52px;padding:6px 24px 0;min-width:150px;direction:ltr}
+.score .sep{font-size:40px;opacity:.7}
+.clock{display:flex;justify-content:flex-start;gap:0;margin-top:-2px}
+.clock .t{background:#0a1a44;color:#fff;font-weight:800;font-size:28px;padding:2px 22px;border-radius:0 0 12px 12px;border:2px solid #d9b85a;border-top:none;direction:ltr;min-width:130px;text-align:center}
+.clock .h{background:#c8102e;color:#fff;font-weight:800;font-size:22px;padding:6px 16px;border-radius:0 0 12px 12px;margin-right:8px}
+.clock .x{background:#e2bd58;color:#0a1f52;font-weight:900;font-size:24px;padding:4px 14px;border-radius:0 0 12px 12px;margin-right:8px;display:none}
+.score .n{display:inline-block}
+.score .n.pop{animation:pop .9s}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.6);color:#c8102e}100%{transform:scale(1)}}
+/* ---------- بطاقات وسط الشاشة ---------- */
+.card{position:absolute;left:50%;transform:translate(-50%,40px);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.card.on{opacity:1;transform:translate(-50%,0)}
+/* هدف */
+#goal{bottom:90px;width:1250px;height:230px}
+#goal .g1{position:absolute;right:0;top:0;width:1250px;height:150px;background:linear-gradient(270deg,#0b2258,#143a8a 60%,#0b2258);border:3px solid #d9b85a;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:34px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#goal .word{font-family:'Lalezar','Cairo';font-size:110px;color:#f4d98a;line-height:1;padding-top:18px;text-shadow:0 4px 0 #0a1a44}
+#goal .who{font-weight:900;font-size:50px;color:#fff}
+#goal .g2{position:absolute;left:50%;transform:translateX(-50%);top:150px;background:#e2bd58;color:#0a1f52;font-weight:800;font-size:36px;padding:8px 40px;border-radius:0 0 16px 16px;white-space:nowrap}
+#goal.on .word{animation:shake 1.2s .3s}
+@keyframes shake{0%,100%{transform:scale(1)}20%{transform:scale(1.25) rotate(-3deg)}40%{transform:scale(1.1) rotate(3deg)}60%{transform:scale(1.2)}}
+/* بطاقة النتيجة الكبيرة (بداية / نهاية شوط / نهاية مباراة) */
+#big{top:50%;width:1400px;margin-top:-250px}
+#big.on{transform:translate(-50%,0)}
+#big .top{background:#c8102e;color:#fff;font-weight:800;font-size:34px;text-align:center;padding:8px 0;border-radius:18px 18px 0 0;width:760px;margin:0 auto}
+#big .mid{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#123276,#0b2258);border:3px solid #d9b85a;border-radius:20px;height:260px;padding:0 50px;box-shadow:0 14px 50px rgba(0,0,0,.55)}
+#big .side{display:flex;flex-direction:column;align-items:center;gap:14px;width:420px;color:#fff;font-weight:900;font-size:46px;text-align:center}
+#big .side .badge{width:120px;height:120px;font-size:36px;border-width:5px}
+#big .res{font-family:'Lalezar','Cairo';font-size:150px;color:#f4d98a;direction:ltr;line-height:1;padding-top:30px}
+#big .res.vs{font-size:110px}
+#big .bot{background:#e2bd58;color:#0a1f52;font-weight:800;font-size:32px;text-align:center;padding:10px 20px;border-radius:0 0 18px 18px;width:1000px;margin:0 auto}
+#big .bot small{display:block;font-size:26px;font-weight:700}
+#net{position:absolute;left:10px;bottom:6px;width:10px;height:10px;border-radius:50%;background:#c8102e;opacity:.0}
+#net.bad{opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="board">
+    <div class="bar">
+      <div class="team"><span class="badge" id="bH"></span><span id="nH"></span></div>
+      <div class="score"><span class="n" id="sA">0</span><span class="sep">-</span><span class="n" id="sH">0</span></div>
+      <div class="team"><span id="nA"></span><span class="badge" id="bA"></span></div>
+    </div>
+    <div class="clock"><span class="t" id="clk">00:00</span><span class="h" id="half">ش1</span><span class="x" id="xt">+0</span></div>
+  </div>
+
+  <div class="card" id="goal">
+    <div class="g1"><span class="word">هـــدف</span><span class="who" id="gWho"></span></div>
+    <div class="g2" id="gRes"></div>
+  </div>
+
+  <div class="card" id="big">
+    <div class="top" id="kTop"></div>
+    <div class="mid">
+      <div class="side"><span class="badge" id="kbH"></span><span id="knH"></span></div>
+      <div class="res" id="kRes"></div>
+      <div class="side"><span class="badge" id="kbA"></span><span id="knA"></span></div>
+    </div>
+    <div class="bot" id="kBot"></div>
+  </div>
+  <div id="net"></div>
+</div>
+<script>
+/* ===== بيانات المباراة (غيّرها هنا لمباريات أخرى) ===== */
+var MATCH = {
+  home:"ترجي قالمة", away:"نجم تازوقاغت",
+  homeShort:"ت.ق", awayShort:"ن.ت",
+  homeLogo:"home.png", awayLogo:"away.png",   // ارفع الشعارين بهذين الاسمين (اختياري)
+  comp:"ما بين الرابطات - مجموعة الشرق - الجولة 14",
+  place:"ملعب سويداني بوجمعة - قالمة",
+  date:"السبت 2 جانفي 2027 - الساعة 14:00"
+};
+var p = new URLSearchParams(location.search);
+var TOPIC = p.get("t") || "rguelma-esg-nrbt-c2bb29";
+var BASE = "https://ntfy.sh/" + TOPIC;
+
+/* تكبير الطبقة على أي مقاس */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+function badge(el,logo,short){
+  el.innerHTML='';var i=new Image();i.onload=function(){el.innerHTML='';el.appendChild(i);};
+  i.onerror=function(){el.textContent=short;};el.textContent=short;i.src=logo;
+}
+function $(id){return document.getElementById(id)}
+$('nH').textContent=$('knH').textContent=MATCH.home;
+$('nA').textContent=$('knA').textContent=MATCH.away;
+[['bH','kbH',MATCH.homeLogo,MATCH.homeShort],['bA','kbA',MATCH.awayLogo,MATCH.awayShort]].forEach(function(a){badge($(a[0]),a[2],a[3]);badge($(a[1]),a[2],a[3]);});
+
+/* الحالة */
+var S = {h:0,a:0,half:1,run:false,base:0,at:0,xt:0,show:"board",ev:0};
+if(p.get("h")!==null){S.h=+p.get("h");S.a=+(p.get("a")||0);}  // احتياط بدون إنترنت: ?h=1&a=0
+var lastEv = 0, goalTimer = null;
+
+function secs(){return S.run ? S.base + Math.max(0,(Date.now()-S.at)/1000) : S.base;}
+function pad(n){return (n<10?'0':'')+n}
+function tick(){
+  var t=Math.floor(secs()), cap=S.half==1?45*60:90*60;
+  if(S.half===0){ $('clk').textContent='--:--'; }
+  else if(t>=cap && S.half<=2){ var over=t-cap; $('clk').textContent=(cap/60)+':00'; $('xt').style.display='inline-block'; $('xt').textContent='+'+(S.xt?S.xt:Math.ceil((over+1)/60)); }
+  else { $('clk').textContent=pad(Math.floor(t/60))+':'+pad(t%60); $('xt').style.display = S.xt? 'inline-block':'none'; $('xt').textContent='+'+S.xt; }
+  $('half').textContent = S.half==2?'ش2':(S.half==1?'ش1':'—');
+}
+setInterval(tick,250);
+
+function apply(prev){
+  // الأرقام (بالاتجاه: المضيف يمين)
+  if(prev && prev.h!==S.h){$('sH').classList.remove('pop');void $('sH').offsetWidth;$('sH').classList.add('pop');}
+  if(prev && prev.a!==S.a){$('sA').classList.remove('pop');void $('sA').offsetWidth;$('sA').classList.add('pop');}
+  $('sH').textContent=S.h;$('sA').textContent=S.a;
+  var sh=S.show;
+  $('board').classList.toggle('off', !(sh==='board'||sh==='goalH'||sh==='goalA'));
+  // هدف
+  clearTimeout(goalTimer);
+  if((sh==='goalH'||sh==='goalA') && S.ev!==lastEv){
+    $('gWho').textContent = sh==='goalH'?MATCH.home:MATCH.away;
+    $('gRes').innerHTML = MATCH.home+' <span dir="ltr" style="display:inline-block;margin:0 14px">'+S.a+' - '+S.h+'</span> '+MATCH.away;
+    $('goal').classList.add('on');
+    goalTimer=setTimeout(function(){$('goal').classList.remove('on')},9000);
+  } else if(!(sh==='goalH'||sh==='goalA')) $('goal').classList.remove('on');
+  // البطاقة الكبيرة
+  var big = {intro:1,ht:1,ft:1}[sh];
+  if(big){
+    var r=$('kRes');
+    if(sh==='intro'){ $('kTop').textContent='بث مباشر'; r.textContent='VS'; r.className='res vs';
+      $('kBot').innerHTML=MATCH.comp+'<small>'+MATCH.place+' • '+MATCH.date+'</small>'; }
+    else { $('kTop').textContent= sh==='ht'?'نهاية الشوط الأول':'نهاية المباراة'; r.className='res';
+      r.textContent=S.a+' - '+S.h; $('kBot').innerHTML=MATCH.comp+'<small>'+MATCH.place+'</small>'; }
+    $('big').classList.add('on');
+  } else $('big').classList.remove('on');
+  lastEv=S.ev; tick();
+}
+
+function take(msg){
+  try{ var d=JSON.parse(msg.message); }catch(e){ return; }
+  if(!d || d.v!==1) return;
+  var prev=JSON.parse(JSON.stringify(S));
+  for(var k in d) S[k]=d[k];
+  apply(prev);
+}
+// آخر حالة محفوظة ثم الاستماع المباشر
+apply(null);
+fetch(BASE+"/json?poll=1&since=12h").then(function(r){return r.text()}).then(function(t){
+  var lines=t.trim().split("\n").filter(Boolean), last=null;
+  lines.forEach(function(l){try{var m=JSON.parse(l);if(m.event==='message')last=m;}catch(e){}});
+  if(last){ var d=JSON.parse(last.message); lastEv=d.ev; take(last); }
+  listen();
+}).catch(listen);
+function listen(){
+  var es=new EventSource(BASE+"/sse");
+  es.onopen=function(){$('net').classList.remove('bad')};
+  es.onmessage=function(e){var m=JSON.parse(e.data); if(m.event==='message') take(m);};
+  es.onerror=function(){$('net').classList.add('bad')};
+}
+</script>
+</body>
+</html>
