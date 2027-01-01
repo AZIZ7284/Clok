@@ -1,23 +1,60 @@
-## 1. على GitHub
-1. فكّ ضغط الملف على هاتفك.
-2. افتح موقع GitHub ثم **New repository**، وسمّه مثلاً `radio-guelma-live`، واجعله **Public**.
-3. اضغط **Add file ← Upload files** وارفع الخمسة ملفات: `index.html` و`half_gold.mp4` و`half_white.mp4` و`full_gold.mp4` و`full_white.mp4`، ثم **Commit changes**.
-4. اذهب إلى **Settings ← Pages**، وفي Source اختر **Deploy from a branch**، ثم `main` و`/ (root)` واضغط **Save**.
-5. بعد دقيقة أو دقيقتين يظهر في أعلى صفحة Pages رابط موقعك، ويكون على شكل: اسم حسابك ثم `.github.io/radio-guelma-live/`
-
-## 2. الروابط الجاهزة
-افتح رابط موقعك في المتصفح فتظهر لك قائمة بستة روابط جاهزة للنسخ. كل واحد هو رابط موقعك مضافاً إليه في الآخر:
-- نصف شاشة ذهبي يمين: `?v=half_gold&side=right`
-- نصف شاشة أبيض يسار: `?v=half_white&side=left`
-- شاشة كاملة ذهبي: `?v=full_gold`
-- شاشة كاملة أبيض: `?v=full_white`
-
-## 3. في IRL Pro
-1. افتح إعدادات الطبقات (Overlays) وأضف طبقة من نوع **ويب / Browser**.
-2. ألصق الرابط الذي تريده، واضبط المقاس على كامل الشاشة (1920×1080).
-3. أضف طبقة لكل رابط تحتاجه، ثم فعّلها أو أخفها بالضغط عليها أثناء البث عندما ترغب.
-
-## ملاحظات
-- جرّب الطبقات في معاينة التطبيق قبل أول بث حقيقي.
-- إن لم يظهر الفيديو فوراً، انتظر دقيقة حتى يكتمل نشر GitHub Pages، ثم أعد تحميل الطبقة.
-- كل فيديو حوالي 1 ميغابايت فقط، فلا يثقل البث.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إذاعة قالمة - طبقات البث</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}
+  #layer{position:fixed;top:0;height:100%;object-fit:cover;display:none}
+  .half{width:50%}
+  .full{width:100%;left:0}
+  .right{right:0}
+  .left{left:0}
+  #menu{font-family:Arial,sans-serif;background:#0b1f4d;color:#fff;min-height:100%;padding:24px;box-sizing:border-box;overflow:auto}
+  #menu h1{color:#d4a843;font-size:22px}
+  #menu a{display:block;margin:10px 0;padding:12px;background:#142d6b;color:#fff;border-radius:8px;text-decoration:none;font-size:17px}
+  #menu code{direction:ltr;display:block;color:#d4a843;font-size:13px;margin-top:4px}
+</style>
+</head>
+<body>
+<video id="layer" muted autoplay loop playsinline></video>
+<div id="menu" style="display:none">
+  <h1>طبقات البث المباشر - إذاعة قالمة</h1>
+  <p>انسخ الرابط الذي تريده وألصقه في طبقة الويب داخل IRL Pro.</p>
+  <div id="links"></div>
+</div>
+<script>
+  var videos = {
+    half_gold:  "half_gold.mp4",
+    half_white: "half_white.mp4",
+    full_gold:  "full_gold.mp4",
+    full_white: "full_white.mp4"
+  };
+  var names = {half_gold:"نصف شاشة ذهبي", half_white:"نصف شاشة أبيض", full_gold:"شاشة كاملة ذهبي", full_white:"شاشة كاملة أبيض"};
+  var p = new URLSearchParams(location.search);
+  var v = p.get("v");
+  if (v && videos[v]) {
+    var el = document.getElementById("layer");
+    var side = p.get("side") === "left" ? "left" : "right";
+    el.className = v.indexOf("half") === 0 ? "half " + side : "full";
+    el.src = videos[v];
+    el.style.display = "block";
+    el.play().catch(function(){});
+  } else {
+    var m = document.getElementById("menu"); m.style.display = "block";
+    var base = location.href.split("?")[0];
+    var box = document.getElementById("links");
+    Object.keys(videos).forEach(function(k){
+      var sides = k.indexOf("half") === 0 ? ["right","left"] : [null];
+      sides.forEach(function(s){
+        var url = base + "?v=" + k + (s ? "&side=" + s : "");
+        var a = document.createElement("a"); a.href = url;
+        a.innerHTML = names[k] + (s ? (s === "right" ? " - يمين" : " - يسار") : "") + "<code>" + url + "</code>";
+        box.appendChild(a);
+      });
+    });
+  }
+</script>
+</body>
+</html>
