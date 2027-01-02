@@ -6,12 +6,12 @@
 <title>فيديو افتتاحي - إذاعة قالمة</title>
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}
-  #v{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+  #v{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
   #v.off{opacity:0}
 </style>
 </head>
 <body>
-<video id="v" src="Projet_01-02_Full%20HD%201080p_MEDIUM_FR30.mp4" muted autoplay playsinline preload="auto"></video>
+<video id="v" src="intro.mp4" muted autoplay playsinline preload="auto"></video>
 <script>
   var v = document.getElementById('v');
   var loop = new URLSearchParams(location.search).get('loop') === '1';
