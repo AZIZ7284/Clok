@@ -6,7 +6,9 @@
 <title>إذاعة قالمة - طبقات البث</title>
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}
-  #layer{position:fixed;top:0;height:100%;object-fit:cover;display:none}
+  #layer{position:fixed;top:0;height:100%;object-fit:cover;display:none;background:transparent;opacity:0;transition:opacity .4s}
+  #layer.on{opacity:1}
+  video::-webkit-media-controls{display:none !important}
   .half{width:50%}
   .full{width:100%;left:0}
   .right{right:0}
@@ -18,7 +20,7 @@
 </style>
 </head>
 <body>
-<video id="layer" muted autoplay loop playsinline></video>
+<video id="layer" muted autoplay loop playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
 <div id="menu" style="display:none">
   <h1>طبقات البث المباشر - إذاعة قالمة</h1>
   <p>انسخ الرابط الذي تريده وألصقه في طبقة الويب داخل IRL Pro.</p>
@@ -40,6 +42,7 @@
     el.className = v.indexOf("half") === 0 ? "half " + side : "full";
     el.src = videos[v];
     el.style.display = "block";
+    el.addEventListener("playing", function(){ el.classList.add("on"); });
     el.play().catch(function(){});
   } else {
     var m = document.getElementById("menu"); m.style.display = "block";
